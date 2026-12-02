@@ -69,20 +69,18 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="package-signature">package <span class="element-name">de.nexus.liveops.api</span></div>
 <section class="package-description" id="package-description">
-<div class="block">Öffentliche Java-API von NexusLiveOps für andere Plugins.
+<div class="block">Public Java API of NexusLiveOps for other plugins.
 
- <p>Einstieg ist <a href="NexusLiveOpsApi.html" title="interface in de.nexus.liveops.api"><code>NexusLiveOpsApi</code></a>: Fortschritt beisteuern
- (<a href="NexusLiveOpsApi.html#addProgress(java.util.UUID,long,java.lang.String)"><code>NexusLiveOpsApi.addProgress(java.util.UUID, long, java.lang.String)</code></a>), den aktiven Lauf und seine Stufen abfragen, vergangene
- Läufe einer Kampagne nachschlagen. Ein Lauf erscheint als unveränderliches Abbild
- <a href="LiveOpsRun.html" title="interface in de.nexus.liveops.api"><code>LiveOpsRun</code></a> mit <a href="RunState.html" title="enum class in de.nexus.liveops.api"><code>RunState</code></a> und
- <a href="RunOutcome.html" title="enum class in de.nexus.liveops.api"><code>RunOutcome</code></a>. Die Bukkit-Events für Start, erreichte Stufe und Ende liegen in
- <a href="event/package-summary.html"><code>de.nexus.liveops.api.event</code></a>.</p>
+ <p>The entry point is <a href="NexusLiveOpsApi.html" title="interface in de.nexus.liveops.api"><code>NexusLiveOpsApi</code></a>: add progress
+ (<a href="NexusLiveOpsApi.html#addProgress(java.util.UUID,long,java.lang.String)"><code>NexusLiveOpsApi.addProgress(java.util.UUID, long, java.lang.String)</code></a>), query the active run and its milestones, look up past
+ runs of a campaign. A run appears as an immutable snapshot <a href="LiveOpsRun.html" title="interface in de.nexus.liveops.api"><code>LiveOpsRun</code></a> with
+ <a href="RunState.html" title="enum class in de.nexus.liveops.api"><code>RunState</code></a> and <a href="RunOutcome.html" title="enum class in de.nexus.liveops.api"><code>RunOutcome</code></a>. The Bukkit events for start,
+ milestone reached and end are in <a href="event/package-summary.html"><code>de.nexus.liveops.api.event</code></a>.</p>
 
- <p>Andere Plugins binden <code>de.nexus:nexusliveops-api</code> als <code>compileOnly</code> ein und tragen
- <code>NexusLiveOps</code> in <code>depend</code> oder <code>softdepend</code> ihrer <code>plugin.yml</code> ein. Zur Laufzeit
- kommen dieselben Klassen aus dem Plugin-Jar; das API-Jar darf deshalb nie in ein anderes Plugin eingepackt werden.
- Dieses Paket wird weder relocated noch obfuskiert. Alle anderen Klassen im Jar von NexusLiveOps sind obfuskiert und
- nicht zum Aufrufen gedacht.</p></div>
+ <p>Other plugins add <code>de.nexus:nexusliveops-api</code> as <code>compileOnly</code> and list <code>NexusLiveOps</code> in
+ <code>depend</code> or <code>softdepend</code> of their <code>plugin.yml</code>. At runtime the same classes come from the plugin
+ jar; the API jar must therefore never be shaded into another plugin. This package is neither relocated nor
+ obfuscated. All other classes in the NexusLiveOps jar are obfuscated and not meant to be called.</p></div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1</dd>
@@ -98,8 +96,8 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><a href="event/package-summary.html">de.nexus.liveops.api.event</a></div>
 <div class="col-last even-row-color">
-<div class="block">Bukkit-Events der öffentlichen API von NexusLiveOps: <a href="event/LiveOpsRunStartEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsRunStartEvent</code></a>,
- <a href="event/LiveOpsMilestoneReachEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsMilestoneReachEvent</code></a> und
+<div class="block">Bukkit events of the NexusLiveOps public API: <a href="event/LiveOpsRunStartEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsRunStartEvent</code></a>,
+ <a href="event/LiveOpsMilestoneReachEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsMilestoneReachEvent</code></a> and
  <a href="event/LiveOpsRunEndEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsRunEndEvent</code></a>.</div>
 </div>
 </div>
@@ -114,22 +112,22 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color class-summary class-summary-tab1"><a href="LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab1">
-<div class="block">Unveränderliches Abbild eines Laufs zu einem Zeitpunkt: aus <a href="NexusLiveOpsApi.html#getActiveRun()"><code>NexusLiveOpsApi.getActiveRun()</code></a>,
- <a href="NexusLiveOpsApi.html#getRun(java.util.UUID)"><code>NexusLiveOpsApi.getRun(UUID)</code></a>, <a href="NexusLiveOpsApi.html#findRuns(java.lang.String)"><code>NexusLiveOpsApi.findRuns(String)</code></a> oder aus einem der Events in
+<div class="block">Immutable snapshot of a run at one point in time: from <a href="NexusLiveOpsApi.html#getActiveRun()"><code>NexusLiveOpsApi.getActiveRun()</code></a>,
+ <a href="NexusLiveOpsApi.html#getRun(java.util.UUID)"><code>NexusLiveOpsApi.getRun(UUID)</code></a>, <a href="NexusLiveOpsApi.html#findRuns(java.lang.String)"><code>NexusLiveOpsApi.findRuns(String)</code></a> or from one of the events in
  <a href="event/package-summary.html"><code>de.nexus.liveops.api.event</code></a>.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab1"><a href="NexusLiveOpsApi.html" title="interface in de.nexus.liveops.api">NexusLiveOpsApi</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab1">
-<div class="block">Einstieg in die öffentliche API von NexusLiveOps: Fortschritt zum laufenden Community-Ziel beisteuern, den aktiven
- Lauf und seine Stufen abfragen, vergangene Läufe einer Kampagne nachschlagen.</div>
+<div class="block">Entry point to the public API of NexusLiveOps: add progress to the running community goal, query the active run
+ and its milestones, look up past runs of a campaign.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab3"><a href="RunOutcome.html" title="enum class in de.nexus.liveops.api">RunOutcome</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab3">
-<div class="block">Ergebnis eines beendeten Laufs (<a href="LiveOpsRun.html#outcome()"><code>LiveOpsRun.outcome()</code></a>, <a href="event/LiveOpsRunEndEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsRunEndEvent</code></a>).</div>
+<div class="block">Outcome of an ended run (<a href="LiveOpsRun.html#outcome()"><code>LiveOpsRun.outcome()</code></a>, <a href="event/LiveOpsRunEndEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsRunEndEvent</code></a>).</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab3"><a href="RunState.html" title="enum class in de.nexus.liveops.api">RunState</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab3">
-<div class="block">Zustand eines Laufs aus Sicht der öffentlichen API (<a href="LiveOpsRun.html#state()"><code>LiveOpsRun.state()</code></a>).</div>
+<div class="block">State of a run from the point of view of the public API (<a href="LiveOpsRun.html#state()"><code>LiveOpsRun.state()</code></a>).</div>
 </div>
 </div>
 </div>

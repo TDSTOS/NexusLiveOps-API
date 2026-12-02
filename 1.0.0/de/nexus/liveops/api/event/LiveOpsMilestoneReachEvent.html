@@ -93,17 +93,17 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">LiveOpsMilestoneReachEvent</span>
 <span class="extends-implements">extends org.bukkit.event.Event</span></div>
-<div class="block">Der aktive Lauf hat eine Stufe erreicht. Die Stufe ist gespeichert, ihre Aktionen sind eingeplant.
+<div class="block">The active run reached a milestone. The milestone is stored, its actions are scheduled.
 
- <p>Synchron auf dem globalen Thread, nicht abbrechbar, höchstens einmal je Stufe und Lauf. Erreicht ein Beitrag
- mehrere Stufen auf einmal, kommt je Stufe ein Event, in der Reihenfolge der Schwellen. Die gemeinsamen Regeln stehen
- in <a href="package-summary.html"><code>de.nexus.liveops.api.event</code></a>.</p>
+ <p>Synchronous on the global thread, not cancellable, at most once per milestone and run. If one contribution
+ reaches several milestones at once, one event is called per milestone, in the order of the thresholds. The shared
+ rules are described in <a href="package-summary.html"><code>de.nexus.liveops.api.event</code></a>.</p>
 
- <p><b>Kein Nachholen:</b> Eine Stufe, die erst der letzte Flush beim sauberen Abschalten speichert, ist danach
- erreicht, löst aber kein Event aus, auch nicht beim nächsten Start; ebenso nach einem Absturz zwischen Speichern und
- Event. Wer keine Stufe verpassen darf, gleicht beim Start mit
- <a href="../NexusLiveOpsApi.html#getActiveRun()"><code>NexusLiveOpsApi.getActiveRun()</code></a> bzw.
- <a href="../NexusLiveOpsApi.html#findRuns(java.lang.String)"><code>NexusLiveOpsApi.findRuns(String)</code></a> und <a href="../LiveOpsRun.html#reachedMilestones()"><code>LiveOpsRun.reachedMilestones()</code></a> ab.</p></div>
+ <p><b>No catching up:</b> A milestone that is only stored by the last flush on a clean shutdown is reached
+ afterwards, but no event is called for it, not even at the next start; the same applies after a crash between
+ storing and the event. If your plugin must not miss any milestone, check on startup against
+ <a href="../NexusLiveOpsApi.html#getActiveRun()"><code>NexusLiveOpsApi.getActiveRun()</code></a> or
+ <a href="../NexusLiveOpsApi.html#findRuns(java.lang.String)"><code>NexusLiveOpsApi.findRuns(String)</code></a> and <a href="../LiveOpsRun.html#reachedMilestones()"><code>LiveOpsRun.reachedMilestones()</code></a>.</p></div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1</dd>
@@ -132,7 +132,7 @@ loadScripts(document, 'script');</script>
  @NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;milestoneId,
  long&nbsp;threshold)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Nur für NexusLiveOps; andere Plugins rufen das Event nicht selbst auf.</div>
+<div class="block">For NexusLiveOps only; other plugins do not call the event themselves.</div>
 </div>
 </div>
 </section>
@@ -151,27 +151,27 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static @NotNull org.bukkit.event.HandlerList</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getHandlerList()" class="member-name-link">getHandlerList</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Liste der Listener dieses Events, für Bukkit.</div>
+<div class="block">List of the listeners of this event, for Bukkit.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NotNull org.bukkit.event.HandlerList</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHandlers()" class="member-name-link">getHandlers</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Liste der Listener dieses Events.</div>
+<div class="block">List of the listeners of this event.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMilestoneId()" class="member-name-link">getMilestoneId</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">ID der erreichten Stufe.</div>
+<div class="block">ID of the reached milestone.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NotNull <a href="../LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRun()" class="member-name-link">getRun</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Der Lauf, der die Stufe erreicht hat.</div>
+<div class="block">The run that reached the milestone.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getThreshold()" class="member-name-link">getThreshold</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Schwelle der Stufe als absoluter Fortschritt (eine Angabe wie <code>50%</code> ist schon umgerechnet).</div>
+<div class="block">Threshold of the milestone as absolute progress (a value such as <code>50%</code> is already converted).</div>
 </div>
 </div>
 </div>
@@ -201,14 +201,14 @@ loadScripts(document, 'script');</script>
  @NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;milestoneId,
  long&nbsp;threshold)</span></div>
-<div class="block">Nur für NexusLiveOps; andere Plugins rufen das Event nicht selbst auf.</div>
+<div class="block">For NexusLiveOps only; other plugins do not call the event themselves.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>run</code> - Abbild des Laufs direkt nach dem Speichern der Stufe</dd>
-<dd><code>milestoneId</code> - ID der Stufe aus der Kampagnendatei</dd>
-<dd><code>threshold</code> - absolute Schwelle der Stufe</dd>
+<dd><code>run</code> - snapshot of the run directly after the milestone was stored</dd>
+<dd><code>milestoneId</code> - ID of the milestone from the campaign file</dd>
+<dd><code>threshold</code> - absolute threshold of the milestone</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - wenn <code>run</code> oder <code>milestoneId</code> <code>null</code> ist</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if <code>run</code> or <code>milestoneId</code> is <code>null</code></dd>
 </dl>
 </section>
 </li>
@@ -225,11 +225,11 @@ loadScripts(document, 'script');</script>
 <h3>getRun</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NotNull <a href="../LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a></span>&nbsp;<span class="element-name">getRun</span>()</div>
-<div class="block">Der Lauf, der die Stufe erreicht hat.</div>
+<div class="block">The run that reached the milestone.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Abbild des Laufs direkt nach dem Speichern der Stufe; <a href="../LiveOpsRun.html#reachedMilestones()"><code>LiveOpsRun.reachedMilestones()</code></a> enthält
-         die Stufe</dd>
+<dd>snapshot of the run directly after the milestone was stored; <a href="../LiveOpsRun.html#reachedMilestones()"><code>LiveOpsRun.reachedMilestones()</code></a>
+         contains the milestone</dd>
 </dl>
 </section>
 </li>
@@ -238,10 +238,10 @@ loadScripts(document, 'script');</script>
 <h3>getMilestoneId</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getMilestoneId</span>()</div>
-<div class="block">ID der erreichten Stufe.</div>
+<div class="block">ID of the reached milestone.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>ID aus der Kampagnendatei, zum Beispiel <code>half</code></dd>
+<dd>ID from the campaign file, for example <code>half</code></dd>
 </dl>
 </section>
 </li>
@@ -249,10 +249,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getThreshold()">
 <h3>getThreshold</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">getThreshold</span>()</div>
-<div class="block">Schwelle der Stufe als absoluter Fortschritt (eine Angabe wie <code>50%</code> ist schon umgerechnet).</div>
+<div class="block">Threshold of the milestone as absolute progress (a value such as <code>50%</code> is already converted).</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Schwelle, größer als 0</dd>
+<dd>threshold, greater than 0</dd>
 </dl>
 </section>
 </li>
@@ -261,12 +261,12 @@ loadScripts(document, 'script');</script>
 <h3>getHandlers</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NotNull org.bukkit.event.HandlerList</span>&nbsp;<span class="element-name">getHandlers</span>()</div>
-<div class="block">Liste der Listener dieses Events.</div>
+<div class="block">List of the listeners of this event.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code>getHandlers</code>&nbsp;in class&nbsp;<code>org.bukkit.event.Event</code></dd>
 <dt>Returns:</dt>
-<dd>Liste der Listener</dd>
+<dd>list of the listeners</dd>
 </dl>
 </section>
 </li>
@@ -275,10 +275,10 @@ loadScripts(document, 'script');</script>
 <h3>getHandlerList</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type">@NotNull org.bukkit.event.HandlerList</span>&nbsp;<span class="element-name">getHandlerList</span>()</div>
-<div class="block">Liste der Listener dieses Events, für Bukkit.</div>
+<div class="block">List of the listeners of this event, for Bukkit.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Liste der Listener</dd>
+<dd>list of the listeners</dd>
 </dl>
 </section>
 </li>

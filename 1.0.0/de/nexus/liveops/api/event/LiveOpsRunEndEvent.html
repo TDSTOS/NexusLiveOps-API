@@ -93,17 +93,17 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">LiveOpsRunEndEvent</span>
 <span class="extends-implements">extends org.bukkit.event.Event</span></div>
-<div class="block">Ein Lauf ist beendet: durch Zeitablauf, durch das Erreichen des Ziels, mit <code>/liveops stop</code> oder mit
- <code>/liveops cancel</code>. Ergebnis und Endstand sind gespeichert, die Endaktionen und die Abschlussbelohnung sind
- eingeplant.
+<div class="block">A run has ended: because its time ran out, because the target was reached, with <code>/liveops stop</code> or with
+ <code>/liveops cancel</code>. The outcome and the final progress are stored, the end actions and the completion reward
+ are scheduled.
 
- <p>Synchron auf dem globalen Thread, nicht abbrechbar, höchstens einmal je Lauf. Ist ein Lauf abgelaufen, während
- der Server aus war, kommt das Event genau einmal: nach einem sauberen Abschalten im ersten Tick nach dem nächsten
- Start, nach einem Absturz erst bei der Übernahme des Laufs, also bis etwa zwei Minuten nach dem letzten Heartbeat
- des alten Starts. Bis dahin liefert <a href="../NexusLiveOpsApi.html#getActiveRun()"><code>NexusLiveOpsApi.getActiveRun()</code></a> den Lauf als
- <code>ACTIVE</code> mit <a href="../LiveOpsRun.html#endsAt()"><code>LiveOpsRun.endsAt()</code></a> in der Vergangenheit, und
- <a href="../NexusLiveOpsApi.html#addProgress(java.util.UUID,long,java.lang.String)"><code>NexusLiveOpsApi.addProgress(java.util.UUID, long, String)</code></a> liefert <code>false</code>. Die
- gemeinsamen Regeln stehen in <a href="package-summary.html"><code>de.nexus.liveops.api.event</code></a>.</p></div>
+ <p>Synchronous on the global thread, not cancellable, at most once per run. If a run expired while the server was
+ down, the event is called exactly once: after a clean shutdown in the first tick after the next start, after a crash
+ only at the takeover of the run, which is up to about two minutes after the last heartbeat of the old start. Until
+ then <a href="../NexusLiveOpsApi.html#getActiveRun()"><code>NexusLiveOpsApi.getActiveRun()</code></a> returns the run as <code>ACTIVE</code> with
+ <a href="../LiveOpsRun.html#endsAt()"><code>LiveOpsRun.endsAt()</code></a> in the past, and
+ <a href="../NexusLiveOpsApi.html#addProgress(java.util.UUID,long,java.lang.String)"><code>NexusLiveOpsApi.addProgress(java.util.UUID, long, String)</code></a> returns <code>false</code>. The
+ shared rules are described in <a href="package-summary.html"><code>de.nexus.liveops.api.event</code></a>.</p></div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1</dd>
@@ -131,7 +131,7 @@ loadScripts(document, 'script');</script>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(de.nexus.liveops.api.LiveOpsRun,de.nexus.liveops.api.RunOutcome)" class="member-name-link">LiveOpsRunEndEvent</a><wbr>(@NotNull <a href="../LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a>&nbsp;run,
  @NotNull <a href="../RunOutcome.html" title="enum class in de.nexus.liveops.api">RunOutcome</a>&nbsp;outcome)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Nur für NexusLiveOps; andere Plugins rufen das Event nicht selbst auf.</div>
+<div class="block">For NexusLiveOps only; other plugins do not call the event themselves.</div>
 </div>
 </div>
 </section>
@@ -150,22 +150,22 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static @NotNull org.bukkit.event.HandlerList</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getHandlerList()" class="member-name-link">getHandlerList</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Liste der Listener dieses Events, für Bukkit.</div>
+<div class="block">List of the listeners of this event, for Bukkit.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NotNull org.bukkit.event.HandlerList</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHandlers()" class="member-name-link">getHandlers</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Liste der Listener dieses Events.</div>
+<div class="block">List of the listeners of this event.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NotNull <a href="../RunOutcome.html" title="enum class in de.nexus.liveops.api">RunOutcome</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOutcome()" class="member-name-link">getOutcome</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Ergebnis des Laufs, gleich <code>getRun().outcome().get()</code>.</div>
+<div class="block">Outcome of the run, equal to <code>getRun().outcome().get()</code>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NotNull <a href="../LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRun()" class="member-name-link">getRun</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Der beendete Lauf.</div>
+<div class="block">The ended run.</div>
 </div>
 </div>
 </div>
@@ -194,13 +194,13 @@ loadScripts(document, 'script');</script>
  @NotNull <a href="../LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a>&nbsp;run,
  @NotNull
  @NotNull <a href="../RunOutcome.html" title="enum class in de.nexus.liveops.api">RunOutcome</a>&nbsp;outcome)</span></div>
-<div class="block">Nur für NexusLiveOps; andere Plugins rufen das Event nicht selbst auf.</div>
+<div class="block">For NexusLiveOps only; other plugins do not call the event themselves.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>run</code> - Abbild des beendeten Laufs</dd>
-<dd><code>outcome</code> - Ergebnis des Laufs</dd>
+<dd><code>run</code> - snapshot of the ended run</dd>
+<dd><code>outcome</code> - outcome of the run</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - wenn <code>run</code> oder <code>outcome</code> <code>null</code> ist</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if <code>run</code> or <code>outcome</code> is <code>null</code></dd>
 </dl>
 </section>
 </li>
@@ -217,10 +217,10 @@ loadScripts(document, 'script');</script>
 <h3>getRun</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NotNull <a href="../LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a></span>&nbsp;<span class="element-name">getRun</span>()</div>
-<div class="block">Der beendete Lauf.</div>
+<div class="block">The ended run.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Abbild des Laufs mit <a href="../RunState.html#ENDED"><code>RunState.ENDED</code></a> und dem endgültigen Fortschritt</dd>
+<dd>snapshot of the run with <a href="../RunState.html#ENDED"><code>RunState.ENDED</code></a> and the final progress</dd>
 </dl>
 </section>
 </li>
@@ -229,10 +229,10 @@ loadScripts(document, 'script');</script>
 <h3>getOutcome</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NotNull <a href="../RunOutcome.html" title="enum class in de.nexus.liveops.api">RunOutcome</a></span>&nbsp;<span class="element-name">getOutcome</span>()</div>
-<div class="block">Ergebnis des Laufs, gleich <code>getRun().outcome().get()</code>.</div>
+<div class="block">Outcome of the run, equal to <code>getRun().outcome().get()</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Ergebnis</dd>
+<dd>outcome</dd>
 </dl>
 </section>
 </li>
@@ -241,12 +241,12 @@ loadScripts(document, 'script');</script>
 <h3>getHandlers</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NotNull org.bukkit.event.HandlerList</span>&nbsp;<span class="element-name">getHandlers</span>()</div>
-<div class="block">Liste der Listener dieses Events.</div>
+<div class="block">List of the listeners of this event.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code>getHandlers</code>&nbsp;in class&nbsp;<code>org.bukkit.event.Event</code></dd>
 <dt>Returns:</dt>
-<dd>Liste der Listener</dd>
+<dd>list of the listeners</dd>
 </dl>
 </section>
 </li>
@@ -255,10 +255,10 @@ loadScripts(document, 'script');</script>
 <h3>getHandlerList</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type">@NotNull org.bukkit.event.HandlerList</span>&nbsp;<span class="element-name">getHandlerList</span>()</div>
-<div class="block">Liste der Listener dieses Events, für Bukkit.</div>
+<div class="block">List of the listeners of this event, for Bukkit.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Liste der Listener</dd>
+<dd>list of the listeners</dd>
 </dl>
 </section>
 </li>

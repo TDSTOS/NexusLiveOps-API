@@ -87,52 +87,52 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">NexusLiveOpsApi</span></div>
-<div class="block">Einstieg in die öffentliche API von NexusLiveOps: Fortschritt zum laufenden Community-Ziel beisteuern, den aktiven
- Lauf und seine Stufen abfragen, vergangene Läufe einer Kampagne nachschlagen. Dazu kommen drei Bukkit-Events in
- <a href="event/package-summary.html"><code>de.nexus.liveops.api.event</code></a>: Start eines Laufs, erreichte Stufe und Ende.
+<div class="block">Entry point to the public API of NexusLiveOps: add progress to the running community goal, query the active run
+ and its milestones, look up past runs of a campaign. In addition there are three Bukkit events in
+ <a href="event/package-summary.html"><code>de.nexus.liveops.api.event</code></a>: start of a run, milestone reached, and end.
 
- <h2 id="instanz-holen-heading">Instanz holen</h2>
+ <h2 id="getting-the-instance-heading">Getting the instance</h2>
  <pre><code>
  if (Bukkit.getPluginManager().isPluginEnabled("NexusLiveOps")) {
      NexusLiveOpsApi api = NexusLiveOpsApi.get();
  }
  </code></pre>
- <a href="#get()"><code>get()</code></a> wirft eine <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link"><code>IllegalStateException</code></a> mit einer Erklärung, solange NexusLiveOps nicht aktiv ist.
- Dieselbe Instanz steht im <code>ServicesManager</code>;
- <code>Bukkit.getServicesManager().load(NexusLiveOpsApi.class)</code> liefert sie ebenfalls, ohne Ausnahme dann
- <code>null</code>. Die Prüfung mit <code>isPluginEnabled</code> gehört vor die erste Zeile, die eine Klasse dieser API
- anfasst: Die Klassen liegen im Jar von NexusLiveOps, ohne das Plugin scheitert schon das Laden der Klasse mit einem
+ <a href="#get()"><code>get()</code></a> throws an <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link"><code>IllegalStateException</code></a> with an explanation as long as NexusLiveOps is not enabled.
+ The same instance is registered in the <code>ServicesManager</code>;
+ <code>Bukkit.getServicesManager().load(NexusLiveOpsApi.class)</code> returns it as well, and <code>null</code> instead of an
+ exception. The check with <code>isPluginEnabled</code> belongs before the first line that touches a class of this API:
+ the classes are in the jar of NexusLiveOps; without the plugin, even loading the class fails with a
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NoClassDefFoundError.html" title="class or interface in java.lang" class="external-link"><code>NoClassDefFoundError</code></a>.
 
- <p>NexusLiveOps meldet die API früh in seinem <code>onEnable</code> an und als einen der ersten Schritte in
- <code>onDisable</code> wieder ab. Eine über das Abschalten hinaus aufbewahrte Instanz bleibt aufrufbar, antwortet aber wie
- ein Server ohne Lauf: <a href="#addProgress(java.util.UUID,long,java.lang.String)"><code>addProgress(java.util.UUID, long, java.lang.String)</code></a> liefert <code>false</code>, <a href="#getActiveRun()"><code>getActiveRun()</code></a> ist leer, die Futures von
- <a href="#getRun(java.util.UUID)"><code>getRun(java.util.UUID)</code></a> und <a href="#findRuns(java.lang.String)"><code>findRuns(java.lang.String)</code></a> scheitern mit einer <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link"><code>IllegalStateException</code></a>. Am besten wird die Instanz
- nicht über ein Abschalten hinweg aufbewahrt; <a href="#get()"><code>get()</code></a> ist billig.</p>
+ <p>NexusLiveOps registers the API early in its <code>onEnable</code> and unregisters it as one of the first steps in
+ <code>onDisable</code>. An instance kept beyond the disable stays callable but answers like a server without a run:
+ <a href="#addProgress(java.util.UUID,long,java.lang.String)"><code>addProgress(java.util.UUID, long, java.lang.String)</code></a> returns <code>false</code>, <a href="#getActiveRun()"><code>getActiveRun()</code></a> is empty, the futures of <a href="#getRun(java.util.UUID)"><code>getRun(java.util.UUID)</code></a> and
+ <a href="#findRuns(java.lang.String)"><code>findRuns(java.lang.String)</code></a> fail with an <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link"><code>IllegalStateException</code></a>. It is best not to keep the instance across a
+ disable; <a href="#get()"><code>get()</code></a> is cheap.</p>
 
  <h2 id="threads-heading">Threads</h2>
  <ul>
-     <li><a href="#addProgress(java.util.UUID,long,java.lang.String)"><code>addProgress(java.util.UUID, long, java.lang.String)</code></a>, <a href="#getActiveRun()"><code>getActiveRun()</code></a> und <a href="#isMilestoneReached(java.lang.String)"><code>isMilestoneReached(java.lang.String)</code></a> sind von <b>jedem Thread</b>
-         aus aufrufbar (Server-Thread, Folia-Region- oder Entity-Thread, globaler Thread, asynchrone Tasks). Sie
-         blockieren nie und lesen nur den Stand im Speicher, nie die Datenbank.</li>
-     <li><a href="#getRun(java.util.UUID)"><code>getRun(java.util.UUID)</code></a> und <a href="#findRuns(java.lang.String)"><code>findRuns(java.lang.String)</code></a> lesen die Datenbank. Sie kehren sofort zurück; das Future wird auf dem
-         Datenbank-Thread von NexusLiveOps fertig, und dort laufen auch Rückrufe wie <code>thenAccept</code>, die vor dem
-         Fertigwerden angehängt wurden. Diese Rückrufe dürfen weder blockieren noch lange rechnen (sonst warten alle
-         Schreibvorgänge des Plugins) und keine Bukkit-API an Welt, Spielern oder Inventaren aufrufen. Für solche
-         Arbeit schaltet der Aufrufer selbst um, zum Beispiel mit
+     <li><a href="#addProgress(java.util.UUID,long,java.lang.String)"><code>addProgress(java.util.UUID, long, java.lang.String)</code></a>, <a href="#getActiveRun()"><code>getActiveRun()</code></a> and <a href="#isMilestoneReached(java.lang.String)"><code>isMilestoneReached(java.lang.String)</code></a> can be called from
+         <b>any thread</b> (server thread, Folia region or entity thread, global thread, asynchronous tasks). They
+         never block and only read the in-memory state, never the database.</li>
+     <li><a href="#getRun(java.util.UUID)"><code>getRun(java.util.UUID)</code></a> and <a href="#findRuns(java.lang.String)"><code>findRuns(java.lang.String)</code></a> read the database. They return at once; the future completes on the
+         database thread of NexusLiveOps, and callbacks such as <code>thenAccept</code> that were attached before it
+         completed run there as well. These callbacks must neither block nor compute for long (otherwise all writes
+         of the plugin wait) and must not call the Bukkit API on worlds, players or inventories. For such work the
+         caller switches threads itself, for example with
          <code>thenAcceptAsync(…, task -&gt; Bukkit.getGlobalRegionScheduler().execute(plugin, task))</code>.</li>
-     <li>Die Events kommen immer synchron auf dem globalen Thread (Paper: Server-Thread), siehe dort.</li>
+     <li>The events always come synchronously on the global thread (Paper: server thread), see the event classes.</li>
  </ul>
 
- <h2 id="fehler-heading">Fehler</h2>
- Ein <code>null</code>-Argument ist ein Fehler des Aufrufers und endet in einer <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link"><code>NullPointerException</code></a>, ungültige
- Werte in einer <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link"><code>IllegalArgumentException</code></a>. Sonst wirft keine Methode; kein Lauf, ein pausierter Lauf und ein
- abgeschaltetes Plugin führen zu den neutralen Ergebnissen, die bei jeder Methode stehen.
+ <h2 id="errors-heading">Errors</h2>
+ A <code>null</code> argument is an error of the caller and ends in a <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link"><code>NullPointerException</code></a>, invalid values in an
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link"><code>IllegalArgumentException</code></a>. Otherwise no method throws; no run, a paused run and a disabled plugin lead to
+ the neutral results that are given for each method.
 
- <h2 id="kompatibilit-t-heading">Kompatibilität</h2>
- Die API wird nur ergänzt, nie gebrochen. Ein anderes Plugin prüft vor der Nutzung neuer Teile
- <a href="#apiVersion()"><code>apiVersion()</code></a>. Dieses Interface implementiert nur NexusLiveOps; neue Methoden in einer späteren Version sind
- deshalb kein Bruch.</div>
+ <h2 id="compatibility-heading">Compatibility</h2>
+ The API is only extended, never broken. Another plugin should check <a href="#apiVersion()"><code>apiVersion()</code></a> before using new parts.
+ This interface is implemented by NexusLiveOps only; new methods in a later version are therefore not a breaking
+ change.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1</dd>
@@ -156,37 +156,37 @@ loadScripts(document, 'script');</script>
  long&nbsp;amount,
  @NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;source)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Steuert Fortschritt zum aktiven Lauf bei.</div>
+<div class="block">Adds progress to the active run.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#apiVersion()" class="member-name-link">apiVersion</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Version der öffentlichen API des installierten Plugins.</div>
+<div class="block">Version of the public API of the installed plugin.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a>&gt;&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#findRuns(java.lang.String)" class="member-name-link">findRuns</a><wbr>(@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;campaignId)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Die Läufe einer Kampagne, neueste zuerst, höchstens die letzten 500, auch der gerade aktive.</div>
+<div class="block">The runs of a campaign, newest first, at most the last 500, including the currently active one.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static @NotNull <a href="NexusLiveOpsApi.html" title="interface in de.nexus.liveops.api">NexusLiveOpsApi</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#get()" class="member-name-link">get</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Die API-Instanz des laufenden NexusLiveOps.</div>
+<div class="block">The API instance of the running NexusLiveOps.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getActiveRun()" class="member-name-link">getActiveRun</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Der aktive oder pausierte Lauf, aus dem Speicher des Plugins.</div>
+<div class="block">The active or paused run, from the memory of the plugin.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a>&gt;&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getRun(java.util.UUID)" class="member-name-link">getRun</a><wbr>(@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;runId)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Ein Lauf nach seiner ID, auch ein beendeter.</div>
+<div class="block">A run by its ID, including ended ones.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#isMilestoneReached(java.lang.String)" class="member-name-link">isMilestoneReached</a><wbr>(@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;milestoneId)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Ob eine Stufe im aktiven oder pausierten Lauf schon erreicht ist, aus dem Speicher des Plugins.</div>
+<div class="block">Whether a milestone has already been reached in the active or paused run, from the memory of the plugin.</div>
 </div>
 </div>
 </div>
@@ -206,15 +206,15 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="apiVersion()">
 <h3>apiVersion</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">apiVersion</span>()</div>
-<div class="block">Version der öffentlichen API des installierten Plugins. Sie ist unabhängig von der Plugin-Version und
- steigt, sobald die API etwas Neues bekommt.
+<div class="block">Version of the public API of the installed plugin. It is independent of the plugin version and
+ increases as soon as the API gets something new.
 
- <p>Bewusst eine Methode und keine Konstante: Eine Konstante würde javac beim Kompilieren in das
- aufrufende Plugin kopieren, die Prüfung zeigte dann die Version, gegen die gebaut wurde, nicht die
- installierte.</p></div>
+ <p>Deliberately a method and not a constant: javac would copy a constant into the calling plugin at
+ compile time, and the check would then show the version that was compiled against, not the
+ installed one.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>API-Version des laufenden NexusLiveOps, in 1.0.0 immer <code>1</code></dd>
+<dd>API version of the running NexusLiveOps, always <code>1</code> in 1.0.0</dd>
 </dl>
 </section>
 </li>
@@ -223,14 +223,14 @@ loadScripts(document, 'script');</script>
 <h3>get</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="modifiers">static</span>&nbsp;<span class="return-type">@NotNull <a href="NexusLiveOpsApi.html" title="interface in de.nexus.liveops.api">NexusLiveOpsApi</a></span>&nbsp;<span class="element-name">get</span>()</div>
-<div class="block">Die API-Instanz des laufenden NexusLiveOps.</div>
+<div class="block">The API instance of the running NexusLiveOps.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>die registrierte Instanz</dd>
+<dd>the registered instance</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - wenn es keine gibt; die Meldung nennt den Grund: kein Bukkit-Server (zum Beispiel
-                               in einem Unit-Test), Plugin nicht installiert, die API-Klassen kommen aus einer
-                               eingepackten Kopie in einem anderen Plugin, Plugin nicht oder noch nicht aktiv</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if there is none; the message names the reason: no Bukkit server (for example in
+                               a unit test), plugin not installed, the API classes come from a shaded copy in
+                               another plugin, plugin not enabled or not enabled yet</dd>
 </dl>
 </section>
 </li>
@@ -242,31 +242,32 @@ loadScripts(document, 'script');</script>
  long&nbsp;amount,
  @NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;source)</span></div>
-<div class="block">Steuert Fortschritt zum aktiven Lauf bei.
+<div class="block">Adds progress to the active run.
 
- <p>Mit Spieler zählt der Wert als Beitrag dieses Spielers (Rangliste, Teilnahme-Belohnungen, Platzhalter); der
- zuletzt bekannte Name des Spielers bleibt. Ohne Spieler zählt er nur zum Gesamtfortschritt und wird unter der
- Quelle <code>api:&lt;source&gt;</code> geführt. Ein Beitrag, für den <code>true</code> zurückkommt, zählt genau einmal; einer
- mit <code>false</code> nie. Der Aufrufer wiederholt einen Beitrag deshalb nie.</p>
+ <p>With a player, the amount counts as the contribution of that player (ranking, participation rewards,
+ placeholders); the player's last known name is kept. Without a player, it only counts towards the total
+ progress and is recorded under the source <code>api:&lt;source&gt;</code>. A contribution for which <code>true</code> is
+ returned counts exactly once; one with <code>false</code> never does. The caller must therefore never retry a
+ contribution.</p>
 
- <p>Filter der Kampagne (Welten, Blöcke, Missbrauchsschutz) gelten hier nicht; das aufrufende Plugin entscheidet
- selbst, was zählt. Der Wert wird genau so gezählt, wie er übergeben wird.</p>
+ <p>Campaign filters (worlds, materials, guards) do not apply here; the calling plugin decides itself
+ what counts. The amount is counted exactly as it is passed.</p>
 
- <p>Jeder Thread, nie blockierend.</p></div>
+ <p>Any thread, never blocking.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>player</code> - UUID des Spielers, dem der Beitrag gutgeschrieben wird, oder <code>null</code> für einen Beitrag ohne
-               Spieler</dd>
-<dd><code>amount</code> - Menge, größer als 0</dd>
-<dd><code>source</code> - Name der Quelle, <code>[a-z0-9_-]{1,32}</code>, zum Beispiel <code>nexusseasons</code>; bei einem Beitrag mit
-               Spieler nur geprüft, nicht gespeichert</dd>
+<dd><code>player</code> - UUID of the player the contribution is credited to, or <code>null</code> for a contribution without a
+               player</dd>
+<dd><code>amount</code> - amount, greater than 0</dd>
+<dd><code>source</code> - name of the source, <code>[a-z0-9_-]{1,32}</code>, for example <code>nexusseasons</code>; for a
+               contribution with a player only validated, not stored</dd>
 <dt>Returns:</dt>
-<dd><code>true</code>, wenn der Beitrag gezählt wurde; <code>false</code> ohne aktiven Lauf, wenn der Lauf pausiert ist,
-         während des Starts oder Abschaltens des Plugins und wenn dieser Server den Lauf nicht besitzt</dd>
+<dd><code>true</code> if the contribution was counted; <code>false</code> without an active run, while the run is
+         paused, while the plugin is starting or shutting down, and if this server does not own the run</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - bei <code>amount &lt;= 0</code> oder einer Quelle, die nicht <code>[a-z0-9_-]{1,32}</code>
-                                  erfüllt (auch mit Spieler)</dd>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - wenn <code>source</code> <code>null</code> ist</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if <code>amount &lt;= 0</code> or if the source does not match <code>[a-z0-9_-]{1,32}</code>
+                                  (also with a player)</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if <code>source</code> is <code>null</code></dd>
 </dl>
 </section>
 </li>
@@ -275,13 +276,13 @@ loadScripts(document, 'script');</script>
 <h3>getActiveRun</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a>&gt;</span>&nbsp;<span class="element-name">getActiveRun</span>()</div>
-<div class="block">Der aktive oder pausierte Lauf, aus dem Speicher des Plugins.
+<div class="block">The active or paused run, from the memory of the plugin.
 
- <p>Jeder Thread, nie blockierend.</p></div>
+ <p>Any thread, never blocking.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Abbild des Laufs mit <a href="RunState.html#ACTIVE"><code>RunState.ACTIVE</code></a> oder <a href="RunState.html#PAUSED"><code>RunState.PAUSED</code></a>; leer ohne Lauf, solange der
-         Lauf beim Start noch nicht geladen ist und nach dem Abschalten</dd>
+<dd>snapshot of the run with <a href="RunState.html#ACTIVE"><code>RunState.ACTIVE</code></a> or <a href="RunState.html#PAUSED"><code>RunState.PAUSED</code></a>; empty without a run, as
+         long as the run has not been loaded yet during startup, and after the disable</dd>
 </dl>
 </section>
 </li>
@@ -290,17 +291,17 @@ loadScripts(document, 'script');</script>
 <h3>isMilestoneReached</h3>
 <div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">isMilestoneReached</span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;milestoneId)</span></div>
-<div class="block">Ob eine Stufe im aktiven oder pausierten Lauf schon erreicht ist, aus dem Speicher des Plugins.
+<div class="block">Whether a milestone has already been reached in the active or paused run, from the memory of the plugin.
 
- <p>Jeder Thread, nie blockierend.</p></div>
+ <p>Any thread, never blocking.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>milestoneId</code> - ID der Stufe aus der Kampagnendatei</dd>
+<dd><code>milestoneId</code> - ID of the milestone from the campaign file</dd>
 <dt>Returns:</dt>
-<dd><code>true</code>, wenn der aktive Lauf diese Stufe erreicht hat; <code>false</code> ohne Lauf, für eine unbekannte
-         oder noch nicht erreichte Stufe</dd>
+<dd><code>true</code> if the active run has reached this milestone; <code>false</code> without a run, for an unknown
+         milestone or one that has not been reached yet</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - wenn <code>milestoneId</code> <code>null</code> ist</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if <code>milestoneId</code> is <code>null</code></dd>
 </dl>
 </section>
 </li>
@@ -310,19 +311,19 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a>&gt;&gt;</span>&nbsp;<span class="element-name">getRun</span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;runId)</span></div>
-<div class="block">Ein Lauf nach seiner ID, auch ein beendeter.
+<div class="block">A run by its ID, including ended ones.
 
- <p>Kehrt sofort zurück; das Future wird auf dem Datenbank-Thread fertig (siehe Abschnitt „Threads“ oben). Ist der
- Lauf der aktive, kommt das Abbild aus dem Speicher (mit aktuellem Fortschritt und <a href="LiveOpsRun.html#contribution(java.util.UUID)"><code>LiveOpsRun.contribution(java.util.UUID)</code></a>).
+ <p>Returns at once; the future completes on the database thread (see the section "Threads" above). If the run
+ is the active one, the snapshot comes from memory (with current progress and <a href="LiveOpsRun.html#contribution(java.util.UUID)"><code>LiveOpsRun.contribution(java.util.UUID)</code></a>).
  </p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>runId</code> - ID des Laufs</dd>
+<dd><code>runId</code> - ID of the run</dd>
 <dt>Returns:</dt>
-<dd>Future mit dem Lauf oder leer, wenn es keinen Lauf mit dieser ID gibt; scheitert mit einer
-         <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link"><code>IllegalStateException</code></a>, wenn die Datenbank nicht lesbar oder das Plugin abgeschaltet ist</dd>
+<dd>future with the run, or empty if there is no run with this ID; fails with an
+         <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link"><code>IllegalStateException</code></a> if the database cannot be read or the plugin is disabled</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - wenn <code>runId</code> <code>null</code> ist</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if <code>runId</code> is <code>null</code></dd>
 </dl>
 </section>
 </li>
@@ -332,21 +333,21 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a>&gt;&gt;</span>&nbsp;<span class="element-name">findRuns</span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;campaignId)</span></div>
-<div class="block">Die Läufe einer Kampagne, neueste zuerst, höchstens die letzten 500, auch der gerade aktive.
+<div class="block">The runs of a campaign, newest first, at most the last 500, including the currently active one.
 
- <p>Gedacht für Plugins, die beim Start nachholen müssen, was sie verpasst haben: Die Events kommen höchstens
- einmal und gehen bei einem Absturz zwischen dem Speichern und dem Feuern verloren. Kehrt sofort zurück; das Future
- wird auf dem Datenbank-Thread fertig (siehe Abschnitt „Threads“ oben).</p></div>
+ <p>Meant for plugins that have to catch up on startup on what they missed: the events come at most once and
+ are lost in a crash between storing and firing. Returns at once; the future completes on the database thread
+ (see the section "Threads" above).</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>campaignId</code> - ID der Kampagne, zum Beispiel <code>mining-rush</code></dd>
+<dd><code>campaignId</code> - ID of the campaign, for example <code>mining-rush</code></dd>
 <dt>Returns:</dt>
-<dd>Future mit den Läufen, leer ohne Lauf dieser Kampagne; scheitert mit einer <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link"><code>IllegalStateException</code></a>,
-         wenn die Datenbank nicht lesbar oder das Plugin abgeschaltet ist</dd>
+<dd>future with the runs, empty if this campaign has no run; fails with an <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link"><code>IllegalStateException</code></a>
+         if the database cannot be read or the plugin is disabled</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - wenn <code>campaignId</code> keine gültige Kampagnen-ID ist (<code>[a-z0-9_-]{1,48}</code>,
-                                  nicht mit <code>0</code> am Anfang)</dd>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - wenn <code>campaignId</code> <code>null</code> ist</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if <code>campaignId</code> is not a valid campaign ID (<code>[a-z0-9_-]{1,48}</code>,
+                                  not starting with <code>0</code>)</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if <code>campaignId</code> is <code>null</code></dd>
 </dl>
 </section>
 </li>

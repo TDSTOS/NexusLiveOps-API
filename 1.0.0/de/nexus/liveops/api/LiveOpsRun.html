@@ -87,18 +87,17 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">LiveOpsRun</span></div>
-<div class="block">Unveränderliches Abbild eines Laufs zu einem Zeitpunkt: aus <a href="NexusLiveOpsApi.html#getActiveRun()"><code>NexusLiveOpsApi.getActiveRun()</code></a>,
- <a href="NexusLiveOpsApi.html#getRun(java.util.UUID)"><code>NexusLiveOpsApi.getRun(UUID)</code></a>, <a href="NexusLiveOpsApi.html#findRuns(java.lang.String)"><code>NexusLiveOpsApi.findRuns(String)</code></a> oder aus einem der Events in
+<div class="block">Immutable snapshot of a run at one point in time: from <a href="NexusLiveOpsApi.html#getActiveRun()"><code>NexusLiveOpsApi.getActiveRun()</code></a>,
+ <a href="NexusLiveOpsApi.html#getRun(java.util.UUID)"><code>NexusLiveOpsApi.getRun(UUID)</code></a>, <a href="NexusLiveOpsApi.html#findRuns(java.lang.String)"><code>NexusLiveOpsApi.findRuns(String)</code></a> or from one of the events in
  <a href="event/package-summary.html"><code>de.nexus.liveops.api.event</code></a>.
 
- <p>Ein Objekt ändert sich nie. Wer den aktuellen Stand braucht, fragt erneut. Zwei Abbilder desselben Laufs
- vergleicht man über <a href="#runId()"><code>runId()</code></a>; <code>equals</code> ist nicht festgelegt.</p>
+ <p>An object never changes. Whoever needs the current state asks again. Two snapshots of the same run are compared
+ by <a href="#runId()"><code>runId()</code></a>; <code>equals</code> is not specified.</p>
 
- <p><b>Threads:</b> Alle Methoden sind von jedem Thread aus aufrufbar und greifen weder auf die Datenbank noch auf
- die Welt zu.</p>
+ <p><b>Threads:</b> All methods can be called from any thread and access neither the database nor the world.</p>
 
- <p>Dieses Interface implementiert nur NexusLiveOps. Spätere Versionen der API können Methoden ergänzen; eine eigene
- Implementierung in einem anderen Plugin würde dann nicht mehr kompilieren.</p></div>
+ <p>This interface is implemented by NexusLiveOps only. Later versions of the API may add methods; an implementation
+ of its own in another plugin would then no longer compile.</p></div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1</dd>
@@ -120,58 +119,58 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#campaignId()" class="member-name-link">campaignId</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">ID der Kampagne, also der Dateiname in <code>plugins/NexusLiveOps/campaigns/</code> ohne <code>.yml</code>, zum Beispiel
- <code>mining-rush</code>.</div>
+<div class="block">ID of the campaign, that is the file name in <code>plugins/NexusLiveOps/campaigns/</code> without <code>.yml</code>, for
+ example <code>mining-rush</code>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/OptionalLong.html" title="class or interface in java.util" class="external-link">OptionalLong</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#contribution(java.util.UUID)" class="member-name-link">contribution</a><wbr>(@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Beitrag eines Spielers.</div>
+<div class="block">Contribution of a player.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#endedAt()" class="member-name-link">endedAt</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Tatsächliches Ende, nur bei <a href="RunState.html#ENDED"><code>RunState.ENDED</code></a>.</div>
+<div class="block">Actual end, only when the state is <a href="RunState.html#ENDED"><code>RunState.ENDED</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#endsAt()" class="member-name-link">endsAt</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Geplantes Ende, wie es zum Zeitpunkt des Abbilds aussieht.</div>
+<div class="block">Planned end as it looks at the time of the snapshot.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="RunOutcome.html" title="enum class in de.nexus.liveops.api">RunOutcome</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#outcome()" class="member-name-link">outcome</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Ergebnis, nur bei <a href="RunState.html#ENDED"><code>RunState.ENDED</code></a>.</div>
+<div class="block">Outcome, only when the state is <a href="RunState.html#ENDED"><code>RunState.ENDED</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>long</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#progress()" class="member-name-link">progress</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Gesamtfortschritt.</div>
+<div class="block">Total progress.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#reachedMilestones()" class="member-name-link">reachedMilestones</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">IDs der erreichten Stufen in der Reihenfolge, in der sie erreicht wurden.</div>
+<div class="block">IDs of the reached milestones in the order in which they were reached.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#runId()" class="member-name-link">runId</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Eindeutige ID des Laufs.</div>
+<div class="block">Unique ID of the run.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#startedAt()" class="member-name-link">startedAt</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Beginn des Laufs.</div>
+<div class="block">Start of the run.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>@NotNull <a href="RunState.html" title="enum class in de.nexus.liveops.api">RunState</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#state()" class="member-name-link">state</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Zustand zum Zeitpunkt des Abbilds.</div>
+<div class="block">State at the time of the snapshot.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>long</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#target()" class="member-name-link">target</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Ziel des Laufs, wie es beim Start aus der Kampagne übernommen wurde.</div>
+<div class="block">Target of the run, as copied from the campaign when the run started.</div>
 </div>
 </div>
 </div>
@@ -192,10 +191,10 @@ loadScripts(document, 'script');</script>
 <h3>runId</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name">runId</span>()</div>
-<div class="block">Eindeutige ID des Laufs. Jeder Start einer Kampagne erzeugt einen neuen Lauf mit neuer ID.</div>
+<div class="block">Unique ID of the run. Every start of a campaign creates a new run with a new ID.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>ID des Laufs</dd>
+<dd>ID of the run</dd>
 </dl>
 </section>
 </li>
@@ -204,11 +203,11 @@ loadScripts(document, 'script');</script>
 <h3>campaignId</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">campaignId</span>()</div>
-<div class="block">ID der Kampagne, also der Dateiname in <code>plugins/NexusLiveOps/campaigns/</code> ohne <code>.yml</code>, zum Beispiel
- <code>mining-rush</code>.</div>
+<div class="block">ID of the campaign, that is the file name in <code>plugins/NexusLiveOps/campaigns/</code> without <code>.yml</code>, for
+ example <code>mining-rush</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>ID der Kampagne</dd>
+<dd>ID of the campaign</dd>
 </dl>
 </section>
 </li>
@@ -217,10 +216,10 @@ loadScripts(document, 'script');</script>
 <h3>state</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="return-type">@NotNull <a href="RunState.html" title="enum class in de.nexus.liveops.api">RunState</a></span>&nbsp;<span class="element-name">state</span>()</div>
-<div class="block">Zustand zum Zeitpunkt des Abbilds.</div>
+<div class="block">State at the time of the snapshot.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Zustand</dd>
+<dd>state</dd>
 </dl>
 </section>
 </li>
@@ -229,10 +228,10 @@ loadScripts(document, 'script');</script>
 <h3>outcome</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="RunOutcome.html" title="enum class in de.nexus.liveops.api">RunOutcome</a>&gt;</span>&nbsp;<span class="element-name">outcome</span>()</div>
-<div class="block">Ergebnis, nur bei <a href="RunState.html#ENDED"><code>RunState.ENDED</code></a>.</div>
+<div class="block">Outcome, only when the state is <a href="RunState.html#ENDED"><code>RunState.ENDED</code></a>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Ergebnis oder leer, solange der Lauf nicht beendet ist</dd>
+<dd>outcome, or empty as long as the run has not ended</dd>
 </dl>
 </section>
 </li>
@@ -240,12 +239,12 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="progress()">
 <h3>progress</h3>
 <div class="member-signature"><span class="return-type">long</span>&nbsp;<span class="element-name">progress</span>()</div>
-<div class="block">Gesamtfortschritt. Beim aktiven Lauf ist das der Stand nach der letzten Zusammenfassung der Beiträge (höchstens
- etwa eine Viertelsekunde alt), bei einem beendeten Lauf der endgültige Wert. Er kann über <a href="#target()"><code>target()</code></a>
- liegen, wenn die Kampagne nach dem Ziel weiterläuft.</div>
+<div class="block">Total progress. For the active run this is the value after the last aggregation of the contributions (at most
+ about a quarter of a second old), for an ended run the final value. It can be above <a href="#target()"><code>target()</code></a> if the
+ campaign keeps running after the target.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Fortschritt, nie negativ</dd>
+<dd>progress, never negative</dd>
 </dl>
 </section>
 </li>
@@ -253,10 +252,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="target()">
 <h3>target</h3>
 <div class="member-signature"><span class="return-type">long</span>&nbsp;<span class="element-name">target</span>()</div>
-<div class="block">Ziel des Laufs, wie es beim Start aus der Kampagne übernommen wurde.</div>
+<div class="block">Target of the run, as copied from the campaign when the run started.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Ziel, immer größer als 0</dd>
+<dd>target, always greater than 0</dd>
 </dl>
 </section>
 </li>
@@ -265,10 +264,10 @@ loadScripts(document, 'script');</script>
 <h3>startedAt</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a></span>&nbsp;<span class="element-name">startedAt</span>()</div>
-<div class="block">Beginn des Laufs.</div>
+<div class="block">Start of the run.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Startzeitpunkt</dd>
+<dd>start time</dd>
 </dl>
 </section>
 </li>
@@ -277,13 +276,12 @@ loadScripts(document, 'script');</script>
 <h3>endsAt</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a></span>&nbsp;<span class="element-name">endsAt</span>()</div>
-<div class="block">Geplantes Ende, wie es zum Zeitpunkt des Abbilds aussieht. Bei einer Kampagne mit <code>duration</code> verschiebt
- eine Pause das Ende; während einer laufenden Pause enthält der Wert die bisherige Pausendauer und wächst mit
- jedem neuen Abbild weiter. Bei einem beendeten Lauf ist es das zuletzt geplante Ende, auch wenn der Lauf früher
- endete (siehe <a href="#endedAt()"><code>endedAt()</code></a>).</div>
+<div class="block">Planned end as it looks at the time of the snapshot. For a campaign with <code>duration</code>, a pause moves the
+ end; during an ongoing pause the value includes the pause duration so far and keeps growing with every new
+ snapshot. For an ended run it is the last planned end, even if the run ended earlier (see <a href="#endedAt()"><code>endedAt()</code></a>).</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>geplantes Ende</dd>
+<dd>planned end</dd>
 </dl>
 </section>
 </li>
@@ -292,10 +290,10 @@ loadScripts(document, 'script');</script>
 <h3>endedAt</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a>&gt;</span>&nbsp;<span class="element-name">endedAt</span>()</div>
-<div class="block">Tatsächliches Ende, nur bei <a href="RunState.html#ENDED"><code>RunState.ENDED</code></a>.</div>
+<div class="block">Actual end, only when the state is <a href="RunState.html#ENDED"><code>RunState.ENDED</code></a>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Zeitpunkt des Endes oder leer, solange der Lauf nicht beendet ist</dd>
+<dd>time of the end, or empty as long as the run has not ended</dd>
 </dl>
 </section>
 </li>
@@ -304,11 +302,11 @@ loadScripts(document, 'script');</script>
 <h3>reachedMilestones</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">reachedMilestones</span>()</div>
-<div class="block">IDs der erreichten Stufen in der Reihenfolge, in der sie erreicht wurden. Gesperrte Stufen, die noch nicht
- freigeschaltet sind, können nie erreicht sein und fehlen deshalb immer.</div>
+<div class="block">IDs of the reached milestones in the order in which they were reached. Locked milestones that are not unlocked
+ yet can never be reached and are therefore always missing.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>unveränderliche Liste, leer ohne erreichte Stufe</dd>
+<dd>unmodifiable list, empty if no milestone was reached</dd>
 </dl>
 </section>
 </li>
@@ -318,15 +316,16 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/OptionalLong.html" title="class or interface in java.util" class="external-link">OptionalLong</a></span>&nbsp;<span class="element-name">contribution</span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player)</span></div>
-<div class="block">Beitrag eines Spielers. Nur ein Abbild des aktiven oder pausierten Laufs kennt die Beiträge (aus dem Speicher
- des Plugins); bei einem beendeten Lauf ist das Ergebnis immer leer.</div>
+<div class="block">Contribution of a player. Only a snapshot of the active or paused run knows the contributions (from the
+ plugin's memory); for an ended run the result is always empty.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>player</code> - UUID des Spielers</dd>
+<dd><code>player</code> - UUID of the player</dd>
 <dt>Returns:</dt>
-<dd>Beitrag des Spielers (<code>0</code> ohne Beitrag) oder leer, wenn dieses Abbild keine Beiträge kennt</dd>
+<dd>contribution of the player (<code>0</code> without a contribution), or empty if this snapshot knows no
+         contributions</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - wenn <code>player</code> <code>null</code> ist</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if <code>player</code> is <code>null</code></dd>
 </dl>
 </section>
 </li>

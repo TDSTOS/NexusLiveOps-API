@@ -93,11 +93,11 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">LiveOpsRunStartEvent</span>
 <span class="extends-implements">extends org.bukkit.event.Event</span></div>
-<div class="block">Ein Lauf wurde gestartet (<code>/liveops start</code>, Admin-Menü). Der Lauf ist gespeichert, die Startaktionen der
- Kampagne sind eingeplant.
+<div class="block">A run was started (<code>/liveops start</code>, admin menu). The run is stored, the start actions of the campaign are
+ scheduled.
 
- <p>Synchron auf dem globalen Thread, nicht abbrechbar, höchstens einmal je Lauf. Ein Lauf, der beim Serverstart nur
- geladen wird, löst dieses Event nicht aus. Die gemeinsamen Regeln stehen in <a href="package-summary.html"><code>de.nexus.liveops.api.event</code></a>.</p></div>
+ <p>Synchronous on the global thread, not cancellable, at most once per run. This event is not called for a run
+ that is only loaded at server start. The shared rules are described in <a href="package-summary.html"><code>de.nexus.liveops.api.event</code></a>.</p></div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1</dd>
@@ -124,7 +124,7 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(de.nexus.liveops.api.LiveOpsRun)" class="member-name-link">LiveOpsRunStartEvent</a><wbr>(@NotNull <a href="../LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a>&nbsp;run)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Nur für NexusLiveOps; andere Plugins rufen das Event nicht selbst auf.</div>
+<div class="block">For NexusLiveOps only; other plugins do not call the event themselves.</div>
 </div>
 </div>
 </section>
@@ -143,17 +143,17 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static @NotNull org.bukkit.event.HandlerList</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getHandlerList()" class="member-name-link">getHandlerList</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Liste der Listener dieses Events, für Bukkit.</div>
+<div class="block">List of the listeners of this event, for Bukkit.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NotNull org.bukkit.event.HandlerList</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHandlers()" class="member-name-link">getHandlers</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Liste der Listener dieses Events.</div>
+<div class="block">List of the listeners of this event.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NotNull <a href="../LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRun()" class="member-name-link">getRun</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Der gestartete Lauf.</div>
+<div class="block">The started run.</div>
 </div>
 </div>
 </div>
@@ -180,12 +180,12 @@ loadScripts(document, 'script');</script>
 <h3>LiveOpsRunStartEvent</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">LiveOpsRunStartEvent</span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="../LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a>&nbsp;run)</span></div>
-<div class="block">Nur für NexusLiveOps; andere Plugins rufen das Event nicht selbst auf.</div>
+<div class="block">For NexusLiveOps only; other plugins do not call the event themselves.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>run</code> - Abbild des Laufs direkt nach dem Start</dd>
+<dd><code>run</code> - snapshot of the run directly after the start</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - wenn <code>run</code> <code>null</code> ist</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if <code>run</code> is <code>null</code></dd>
 </dl>
 </section>
 </li>
@@ -202,10 +202,10 @@ loadScripts(document, 'script');</script>
 <h3>getRun</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NotNull <a href="../LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a></span>&nbsp;<span class="element-name">getRun</span>()</div>
-<div class="block">Der gestartete Lauf.</div>
+<div class="block">The started run.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Abbild des Laufs direkt nach dem Start (<a href="../RunState.html#ACTIVE"><code>RunState.ACTIVE</code></a>)</dd>
+<dd>snapshot of the run directly after the start (<a href="../RunState.html#ACTIVE"><code>RunState.ACTIVE</code></a>)</dd>
 </dl>
 </section>
 </li>
@@ -214,12 +214,12 @@ loadScripts(document, 'script');</script>
 <h3>getHandlers</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NotNull org.bukkit.event.HandlerList</span>&nbsp;<span class="element-name">getHandlers</span>()</div>
-<div class="block">Liste der Listener dieses Events.</div>
+<div class="block">List of the listeners of this event.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code>getHandlers</code>&nbsp;in class&nbsp;<code>org.bukkit.event.Event</code></dd>
 <dt>Returns:</dt>
-<dd>Liste der Listener</dd>
+<dd>list of the listeners</dd>
 </dl>
 </section>
 </li>
@@ -228,10 +228,10 @@ loadScripts(document, 'script');</script>
 <h3>getHandlerList</h3>
 <div class="member-signature"><span class="annotations">@NotNull
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type">@NotNull org.bukkit.event.HandlerList</span>&nbsp;<span class="element-name">getHandlerList</span>()</div>
-<div class="block">Liste der Listener dieses Events, für Bukkit.</div>
+<div class="block">List of the listeners of this event, for Bukkit.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Liste der Listener</dd>
+<dd>list of the listeners</dd>
 </dl>
 </section>
 </li>

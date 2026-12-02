@@ -57,35 +57,35 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="de/nexus/liveops/api/event/LiveOpsMilestoneReachEvent.html" title="class in de.nexus.liveops.api.event">LiveOpsMilestoneReachEvent</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Der aktive Lauf hat eine Stufe erreicht.</div>
+<div class="block">The active run reached a milestone.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="de/nexus/liveops/api/LiveOpsRun.html" title="interface in de.nexus.liveops.api">LiveOpsRun</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Unveränderliches Abbild eines Laufs zu einem Zeitpunkt: aus <a href="de/nexus/liveops/api/NexusLiveOpsApi.html#getActiveRun()"><code>NexusLiveOpsApi.getActiveRun()</code></a>,
- <a href="de/nexus/liveops/api/NexusLiveOpsApi.html#getRun(java.util.UUID)"><code>NexusLiveOpsApi.getRun(UUID)</code></a>, <a href="de/nexus/liveops/api/NexusLiveOpsApi.html#findRuns(java.lang.String)"><code>NexusLiveOpsApi.findRuns(String)</code></a> oder aus einem der Events in
+<div class="block">Immutable snapshot of a run at one point in time: from <a href="de/nexus/liveops/api/NexusLiveOpsApi.html#getActiveRun()"><code>NexusLiveOpsApi.getActiveRun()</code></a>,
+ <a href="de/nexus/liveops/api/NexusLiveOpsApi.html#getRun(java.util.UUID)"><code>NexusLiveOpsApi.getRun(UUID)</code></a>, <a href="de/nexus/liveops/api/NexusLiveOpsApi.html#findRuns(java.lang.String)"><code>NexusLiveOpsApi.findRuns(String)</code></a> or from one of the events in
  <a href="de/nexus/liveops/api/event/package-summary.html"><code>de.nexus.liveops.api.event</code></a>.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="de/nexus/liveops/api/event/LiveOpsRunEndEvent.html" title="class in de.nexus.liveops.api.event">LiveOpsRunEndEvent</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Ein Lauf ist beendet: durch Zeitablauf, durch das Erreichen des Ziels, mit <code>/liveops stop</code> oder mit
+<div class="block">A run has ended: because its time ran out, because the target was reached, with <code>/liveops stop</code> or with
  <code>/liveops cancel</code>.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="de/nexus/liveops/api/event/LiveOpsRunStartEvent.html" title="class in de.nexus.liveops.api.event">LiveOpsRunStartEvent</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Ein Lauf wurde gestartet (<code>/liveops start</code>, Admin-Menü).</div>
+<div class="block">A run was started (<code>/liveops start</code>, admin menu).</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="de/nexus/liveops/api/NexusLiveOpsApi.html" title="interface in de.nexus.liveops.api">NexusLiveOpsApi</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Einstieg in die öffentliche API von NexusLiveOps: Fortschritt zum laufenden Community-Ziel beisteuern, den aktiven
- Lauf und seine Stufen abfragen, vergangene Läufe einer Kampagne nachschlagen.</div>
+<div class="block">Entry point to the public API of NexusLiveOps: add progress to the running community goal, query the active run
+ and its milestones, look up past runs of a campaign.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="de/nexus/liveops/api/RunOutcome.html" title="enum class in de.nexus.liveops.api">RunOutcome</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
-<div class="block">Ergebnis eines beendeten Laufs (<a href="de/nexus/liveops/api/LiveOpsRun.html#outcome()"><code>LiveOpsRun.outcome()</code></a>, <a href="de/nexus/liveops/api/event/LiveOpsRunEndEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsRunEndEvent</code></a>).</div>
+<div class="block">Outcome of an ended run (<a href="de/nexus/liveops/api/LiveOpsRun.html#outcome()"><code>LiveOpsRun.outcome()</code></a>, <a href="de/nexus/liveops/api/event/LiveOpsRunEndEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsRunEndEvent</code></a>).</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="de/nexus/liveops/api/RunState.html" title="enum class in de.nexus.liveops.api">RunState</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab3">
-<div class="block">Zustand eines Laufs aus Sicht der öffentlichen API (<a href="de/nexus/liveops/api/LiveOpsRun.html#state()"><code>LiveOpsRun.state()</code></a>).</div>
+<div class="block">State of a run from the point of view of the public API (<a href="de/nexus/liveops/api/LiveOpsRun.html#state()"><code>LiveOpsRun.state()</code></a>).</div>
 </div>
 </div>
 </div>

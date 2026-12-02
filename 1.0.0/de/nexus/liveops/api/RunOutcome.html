@@ -97,10 +97,10 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public enum </span><span class="element-name type-name-label">RunOutcome</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="RunOutcome.html" title="enum class in de.nexus.liveops.api">RunOutcome</a>&gt;</span></div>
-<div class="block">Ergebnis eines beendeten Laufs (<a href="LiveOpsRun.html#outcome()"><code>LiveOpsRun.outcome()</code></a>, <a href="event/LiveOpsRunEndEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsRunEndEvent</code></a>).
+<div class="block">Outcome of an ended run (<a href="LiveOpsRun.html#outcome()"><code>LiveOpsRun.outcome()</code></a>, <a href="event/LiveOpsRunEndEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsRunEndEvent</code></a>).
 
- <p>Spätere Versionen der API können Konstanten ergänzen. Ein <code>switch</code> über dieses Enum braucht deshalb einen
- <code>default</code>-Zweig.</p></div>
+ <p>Later versions of the API may add constants. A <code>switch</code> over this enum therefore needs a
+ <code>default</code> branch.</p></div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1</dd>
@@ -127,17 +127,16 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="#CANCELLED" class="member-name-link">CANCELLED</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Ein Admin hat den Lauf mit <code>/liveops cancel</code> abgebrochen, ohne Endaktionen und ohne Abschlussbelohnung.</div>
+<div class="block">An admin cancelled the run with <code>/liveops cancel</code>, without end actions and without a completion reward.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="#MISSED" class="member-name-link">MISSED</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Das Ziel wurde verfehlt: Die Zeit lief ab oder ein Admin beendete den Lauf mit <code>/liveops stop</code>, bevor das
- Ziel erreicht war.</div>
+<div class="block">The target was missed: the time ran out, or an admin ended the run with <code>/liveops stop</code>, before the
+ progress reached the target.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="#SUCCESS" class="member-name-link">SUCCESS</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Das Ziel wurde erreicht: durch Zeitablauf, durch das Erreichen des Ziels oder durch <code>/liveops stop</code>, wenn
- der Fortschritt zu diesem Zeitpunkt mindestens dem Ziel entsprach.</div>
+<div class="block">The target was reached.</div>
 </div>
 </div>
 </section>
@@ -188,8 +187,8 @@ the order they are declared.</div>
 <section class="detail" id="SUCCESS">
 <h3>SUCCESS</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="RunOutcome.html" title="enum class in de.nexus.liveops.api">RunOutcome</a></span>&nbsp;<span class="element-name">SUCCESS</span></div>
-<div class="block">Das Ziel wurde erreicht: durch Zeitablauf, durch das Erreichen des Ziels oder durch <code>/liveops stop</code>, wenn
- der Fortschritt zu diesem Zeitpunkt mindestens dem Ziel entsprach.</div>
+<div class="block">The target was reached. The run ended because the time ran out, because the progress reached the target, or
+ through <code>/liveops stop</code>; in each case the progress was at least the target at that moment.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1</dd>
@@ -200,8 +199,8 @@ the order they are declared.</div>
 <section class="detail" id="MISSED">
 <h3>MISSED</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="RunOutcome.html" title="enum class in de.nexus.liveops.api">RunOutcome</a></span>&nbsp;<span class="element-name">MISSED</span></div>
-<div class="block">Das Ziel wurde verfehlt: Die Zeit lief ab oder ein Admin beendete den Lauf mit <code>/liveops stop</code>, bevor das
- Ziel erreicht war.</div>
+<div class="block">The target was missed: the time ran out, or an admin ended the run with <code>/liveops stop</code>, before the
+ progress reached the target.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1</dd>
@@ -212,7 +211,7 @@ the order they are declared.</div>
 <section class="detail" id="CANCELLED">
 <h3>CANCELLED</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="RunOutcome.html" title="enum class in de.nexus.liveops.api">RunOutcome</a></span>&nbsp;<span class="element-name">CANCELLED</span></div>
-<div class="block">Ein Admin hat den Lauf mit <code>/liveops cancel</code> abgebrochen, ohne Endaktionen und ohne Abschlussbelohnung.</div>
+<div class="block">An admin cancelled the run with <code>/liveops cancel</code>, without end actions and without a completion reward.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1</dd>

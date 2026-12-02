@@ -69,39 +69,39 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="package-signature">package <span class="element-name">de.nexus.liveops.api.event</span></div>
 <section class="package-description" id="package-description">
-<div class="block">Bukkit-Events der öffentlichen API von NexusLiveOps: <a href="LiveOpsRunStartEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsRunStartEvent</code></a>,
- <a href="LiveOpsMilestoneReachEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsMilestoneReachEvent</code></a> und
+<div class="block">Bukkit events of the NexusLiveOps public API: <a href="LiveOpsRunStartEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsRunStartEvent</code></a>,
+ <a href="LiveOpsMilestoneReachEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsMilestoneReachEvent</code></a> and
  <a href="LiveOpsRunEndEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsRunEndEvent</code></a>.
 
- <p><b>Gemeinsame Regeln aller drei Events:</b></p>
+ <p><b>Rules shared by all three events:</b></p>
  <ul>
-     <li><b>Benachrichtigung:</b> Das Ereignis ist schon gespeichert, wenn das Event kommt. Die Events sind nicht
-         abbrechbar.</li>
-     <li><b>Thread:</b> synchron auf dem globalen Thread (Paper: Server-Thread, Folia: Global Region Thread). Ein
-         Listener darf dort keine Welt, keinen Spieler und kein Inventar anfassen, die einer Region gehören; auf
-         Folia plant er solche Arbeit mit dem Entity- oder Region-Scheduler ein.</li>
-     <li><b>Reihenfolge:</b> Die Events eines Laufs kommen in der Reihenfolge der Ereignisse: Start, Stufen in der
-         Reihenfolge des Erreichens, Ende. Mehrere Stufen, die im selben Moment erreicht werden, kommen als je ein
-         Event, die kleinere Schwelle zuerst.</li>
-     <li><b>Höchstens einmal:</b> Jedes Event kommt je Ereignis höchstens einmal, auch über Neustarts, und wird
-         nie nachgeholt. Verloren geht es, wenn der Server zwischen dem Speichern und dem nächsten Tick abstürzt,
-         und auch beim sauberen Abschalten: Eine Stufe, die erst der letzte Flush in <code>onDisable</code> speichert
-         (Beiträge der letzten Sekunden), ist danach erreicht, löst aber kein
-         <a href="LiveOpsMilestoneReachEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsMilestoneReachEvent</code></a> aus, weder vor dem Abschalten noch beim
-         nächsten Start. Wer nichts verpassen darf, gleicht beim Start ab:
-         <a href="../NexusLiveOpsApi.html#getActiveRun()"><code>NexusLiveOpsApi.getActiveRun()</code></a> bzw.
-         <a href="../NexusLiveOpsApi.html#findRuns(java.lang.String)"><code>NexusLiveOpsApi.findRuns(String)</code></a> und
+     <li><b>Notification:</b> The change is already stored when the event is called. The events cannot be
+         cancelled.</li>
+     <li><b>Thread:</b> synchronous on the global thread (Paper: server thread, Folia: global region thread). There a
+         listener must not touch any world, player or inventory that belongs to a region; on Folia it schedules
+         such work with the entity or region scheduler.</li>
+     <li><b>Order:</b> The events of a run come in the order of the changes: start, milestones in the order they
+         were reached, end. Several milestones reached at the same moment come as one event each, the lower
+         threshold first.</li>
+     <li><b>At most once:</b> Every event is called at most once per change, also across restarts, and is never
+         called later. It is lost if the server crashes between storing the change and the next tick, and also on a
+         clean shutdown: a milestone that is only stored by the last flush in <code>onDisable</code> (contributions of
+         the last seconds) is reached afterwards, but no
+         <a href="LiveOpsMilestoneReachEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsMilestoneReachEvent</code></a> is called for it, neither before the
+         shutdown nor at the next start. If your plugin must not miss anything, check on startup:
+         <a href="../NexusLiveOpsApi.html#getActiveRun()"><code>NexusLiveOpsApi.getActiveRun()</code></a> or
+         <a href="../NexusLiveOpsApi.html#findRuns(java.lang.String)"><code>NexusLiveOpsApi.findRuns(String)</code></a> and
          <a href="../LiveOpsRun.html#reachedMilestones()"><code>LiveOpsRun.reachedMilestones()</code></a>, <code>outcome()</code>.</li>
-     <li><b>Laden beim Start:</b> Ein Lauf, der beim Serverstart weiterläuft, löst kein Start-Event aus. Ist er in
-         der Ausfallzeit abgelaufen, kommt sein <a href="LiveOpsRunEndEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsRunEndEvent</code></a> genau einmal:
-         nach einem sauberen Abschalten im ersten Tick nach dem Start, also nachdem alle Plugins aktiviert sind;
-         nach einem Absturz erst, wenn der Server den Lauf übernimmt, das heißt bis etwa zwei Minuten nach dem
-         letzten Heartbeat des alten Starts. Bis dahin zeigt
-         <a href="../NexusLiveOpsApi.html#getActiveRun()"><code>NexusLiveOpsApi.getActiveRun()</code></a> den Lauf als <code>ACTIVE</code> mit
-         <code>endsAt()</code> in der Vergangenheit, und
-         <a href="../NexusLiveOpsApi.html#addProgress(java.util.UUID,long,java.lang.String)"><code>NexusLiveOpsApi.addProgress(java.util.UUID, long, String)</code></a> liefert
+     <li><b>Loading at startup:</b> No start event is called for a run that keeps running across a server restart.
+         If it expired while the server was down, its <a href="LiveOpsRunEndEvent.html" title="class in de.nexus.liveops.api.event"><code>LiveOpsRunEndEvent</code></a> is
+         called exactly once: after a clean shutdown in the first tick after the start, that is, after all plugins
+         are enabled; after a crash only when the server takes over the run, which is up to about two minutes after
+         the last heartbeat of the old start. Until then
+         <a href="../NexusLiveOpsApi.html#getActiveRun()"><code>NexusLiveOpsApi.getActiveRun()</code></a> shows the run as <code>ACTIVE</code> with
+         <code>endsAt()</code> in the past, and
+         <a href="../NexusLiveOpsApi.html#addProgress(java.util.UUID,long,java.lang.String)"><code>NexusLiveOpsApi.addProgress(java.util.UUID, long, String)</code></a> returns
          <code>false</code>.</li>
-     <li><b>Pause:</b> Pause und Fortsetzen lösen in API-Version 1 kein Event aus.</li>
+     <li><b>Pause:</b> No event is called for pausing and resuming in API version 1.</li>
  </ul></div>
 <dl class="notes">
 <dt>Since:</dt>
@@ -118,7 +118,7 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><a href="../package-summary.html">de.nexus.liveops.api</a></div>
 <div class="col-last even-row-color">
-<div class="block">Öffentliche Java-API von NexusLiveOps für andere Plugins.</div>
+<div class="block">Public Java API of NexusLiveOps for other plugins.</div>
 </div>
 </div>
 </div>
@@ -131,16 +131,16 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="LiveOpsMilestoneReachEvent.html" title="class in de.nexus.liveops.api.event">LiveOpsMilestoneReachEvent</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Der aktive Lauf hat eine Stufe erreicht.</div>
+<div class="block">The active run reached a milestone.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="LiveOpsRunEndEvent.html" title="class in de.nexus.liveops.api.event">LiveOpsRunEndEvent</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">Ein Lauf ist beendet: durch Zeitablauf, durch das Erreichen des Ziels, mit <code>/liveops stop</code> oder mit
+<div class="block">A run has ended: because its time ran out, because the target was reached, with <code>/liveops stop</code> or with
  <code>/liveops cancel</code>.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="LiveOpsRunStartEvent.html" title="class in de.nexus.liveops.api.event">LiveOpsRunStartEvent</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Ein Lauf wurde gestartet (<code>/liveops start</code>, Admin-Menü).</div>
+<div class="block">A run was started (<code>/liveops start</code>, admin menu).</div>
 </div>
 </div>
 </div>

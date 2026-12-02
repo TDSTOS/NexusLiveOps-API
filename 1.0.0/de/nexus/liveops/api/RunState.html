@@ -97,10 +97,10 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public enum </span><span class="element-name type-name-label">RunState</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="RunState.html" title="enum class in de.nexus.liveops.api">RunState</a>&gt;</span></div>
-<div class="block">Zustand eines Laufs aus Sicht der öffentlichen API (<a href="LiveOpsRun.html#state()"><code>LiveOpsRun.state()</code></a>).
+<div class="block">State of a run from the point of view of the public API (<a href="LiveOpsRun.html#state()"><code>LiveOpsRun.state()</code></a>).
 
- <p>Spätere Versionen der API können Konstanten ergänzen (zum Beispiel für geplante Läufe). Ein <code>switch</code> über
- dieses Enum braucht deshalb einen <code>default</code>-Zweig.</p></div>
+ <p>Later versions of the API may add constants (for example for scheduled runs). A <code>switch</code> over this enum
+ therefore needs a <code>default</code> branch.</p></div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1</dd>
@@ -127,15 +127,15 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="#ACTIVE" class="member-name-link">ACTIVE</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Der Lauf läuft und zählt Beiträge.</div>
+<div class="block">The run is running and counts contributions.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="#ENDED" class="member-name-link">ENDED</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Der Lauf ist endgültig beendet; <a href="LiveOpsRun.html#outcome()"><code>LiveOpsRun.outcome()</code></a> und <a href="LiveOpsRun.html#endedAt()"><code>LiveOpsRun.endedAt()</code></a> sind gesetzt.</div>
+<div class="block">The run has ended for good; <a href="LiveOpsRun.html#outcome()"><code>LiveOpsRun.outcome()</code></a> and <a href="LiveOpsRun.html#endedAt()"><code>LiveOpsRun.endedAt()</code></a> are set.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="#PAUSED" class="member-name-link">PAUSED</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Der Lauf ist angehalten und zählt nichts, bis ein Admin ihn fortsetzt.</div>
+<div class="block">The run is paused and counts nothing until an admin resumes it.</div>
 </div>
 </div>
 </section>
@@ -186,7 +186,7 @@ the order they are declared.</div>
 <section class="detail" id="ACTIVE">
 <h3>ACTIVE</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="RunState.html" title="enum class in de.nexus.liveops.api">RunState</a></span>&nbsp;<span class="element-name">ACTIVE</span></div>
-<div class="block">Der Lauf läuft und zählt Beiträge.</div>
+<div class="block">The run is running and counts contributions.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1</dd>
@@ -197,7 +197,7 @@ the order they are declared.</div>
 <section class="detail" id="PAUSED">
 <h3>PAUSED</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="RunState.html" title="enum class in de.nexus.liveops.api">RunState</a></span>&nbsp;<span class="element-name">PAUSED</span></div>
-<div class="block">Der Lauf ist angehalten und zählt nichts, bis ein Admin ihn fortsetzt. Er bleibt über einen Neustart pausiert.</div>
+<div class="block">The run is paused and counts nothing until an admin resumes it. It stays paused across a restart.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1</dd>
@@ -208,7 +208,7 @@ the order they are declared.</div>
 <section class="detail" id="ENDED">
 <h3>ENDED</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="RunState.html" title="enum class in de.nexus.liveops.api">RunState</a></span>&nbsp;<span class="element-name">ENDED</span></div>
-<div class="block">Der Lauf ist endgültig beendet; <a href="LiveOpsRun.html#outcome()"><code>LiveOpsRun.outcome()</code></a> und <a href="LiveOpsRun.html#endedAt()"><code>LiveOpsRun.endedAt()</code></a> sind gesetzt.</div>
+<div class="block">The run has ended for good; <a href="LiveOpsRun.html#outcome()"><code>LiveOpsRun.outcome()</code></a> and <a href="LiveOpsRun.html#endedAt()"><code>LiveOpsRun.endedAt()</code></a> are set.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1</dd>
