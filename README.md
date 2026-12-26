@@ -1,17 +1,17 @@
 # NexusLiveOps API
 
 A small Java API for plugins that want to work with NexusLiveOps: add progress to the running community goal, read
-the active run and its milestones, look up past runs of a campaign, and listen to three Bukkit events (run started,
-milestone reached, run ended).
+the active run and its milestones, see the next scheduled event, look up past runs of a campaign, and listen to five
+Bukkit events (run started, milestone reached, run paused, run resumed, run ended).
 
-- API version: **1** (NexusLiveOps 1.0.0), see [Versioning](#versioning)
+- API version: **2** (NexusLiveOps 1.1.0; 1.0.x has version 1), see [Versioning](#versioning)
 - Java 17 or newer; Paper 1.20.4 to 26.x and Folia
 - Packages: `de.nexus.liveops.api` and `de.nexus.liveops.api.event`
 - Download: [GitHub releases](https://github.com/TDSTOS/NexusLiveOps-API/releases), Javadoc online at
   [tdstos.github.io/NexusLiveOps-API](https://tdstos.github.io/NexusLiveOps-API/), see [Getting the jar](#getting-the-jar)
 
-The API is one interface, `NexusLiveOpsApi`, one snapshot interface (`LiveOpsRun`), two enums (`RunState`,
-`RunOutcome`) and three events. Everything else inside the NexusLiveOps jar is obfuscated and not meant to be called.
+The API is one interface, `NexusLiveOpsApi`, two snapshot interfaces (`LiveOpsRun`,
+`LiveOpsScheduledRun`), two enums (`RunState`, `RunOutcome`) and five events. Everything else inside the NexusLiveOps jar is obfuscated and not meant to be called.
 
 ## Contents
 
@@ -29,16 +29,15 @@ The API is one interface, `NexusLiveOpsApi`, one snapshot interface (`LiveOpsRun
 
 ## Getting the jar
 
-Download `nexusliveops-api-1.0.0.jar` from the
+Download `nexusliveops-api-1.1.0.jar` from the
 [Releases page](https://github.com/TDSTOS/NexusLiveOps-API/releases). Next to it you find
-`nexusliveops-api-1.0.0-sources.jar` and `nexusliveops-api-1.0.0-javadoc.jar`; attach them in your IDE to get the
+`nexusliveops-api-1.1.0-sources.jar` and `nexusliveops-api-1.1.0-javadoc.jar`; attach them in your IDE to get the
 documentation while you type. The same Javadoc is online at
 [tdstos.github.io/NexusLiveOps-API](https://tdstos.github.io/NexusLiveOps-API/), one folder per version (for example
-`/1.0.0/`).
+`/1.1.0/`).
 
-The jar name carries the version of the NexusLiveOps release it came with. Use the newest one; within API version 1
-a jar you compiled against keeps working with newer NexusLiveOps versions (see [Versioning](#versioning)). The
-examples below use `1.0.0`.
+The jar name carries the version of the NexusLiveOps release it came with. Use the newest one; a jar you compiled against keeps working with newer NexusLiveOps versions (see [Versioning](#versioning)). The
+examples below use `1.1.0`.
 
 You only compile against this jar. **Do not put it into your own plugin jar.** At runtime the classes come from the
 NexusLiveOps plugin itself. If you shade a copy into your plugin, your copy is a different set of classes:
@@ -58,7 +57,7 @@ repositories {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:1.20.4-R0.1-SNAPSHOT")
-    compileOnly(files("libs/nexusliveops-api-1.0.0.jar"))
+    compileOnly(files("libs/nexusliveops-api-1.1.0.jar"))
 }
 ```
 
@@ -72,16 +71,16 @@ Either point Maven at the file:
 <dependency>
     <groupId>de.nexus</groupId>
     <artifactId>nexusliveops-api</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <scope>system</scope>
-    <systemPath>${project.basedir}/libs/nexusliveops-api-1.0.0.jar</systemPath>
+    <systemPath>${project.basedir}/libs/nexusliveops-api-1.1.0.jar</systemPath>
 </dependency>
 ```
 
 or install it into your local repository once
 
 ```
-mvn install:install-file -Dfile=libs/nexusliveops-api-1.0.0.jar -DgroupId=de.nexus -DartifactId=nexusliveops-api -Dversion=1.0.0 -Dpackaging=jar
+mvn install:install-file -Dfile=libs/nexusliveops-api-1.1.0.jar -DgroupId=de.nexus -DartifactId=nexusliveops-api -Dversion=1.1.0 -Dpackaging=jar
 ```
 
 and depend on it with scope `provided`:
@@ -90,7 +89,7 @@ and depend on it with scope `provided`:
 <dependency>
     <groupId>de.nexus</groupId>
     <artifactId>nexusliveops-api</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -133,11 +132,12 @@ cheap.
 
 | Method | Thread | Result |
 |---|---|---|
-| `static int apiVersion()` | any | `1` in NexusLiveOps 1.0.0 |
+| `static int apiVersion()` | any | `1` in NexusLiveOps 1.0.x, `2` since 1.1.0 |
 | `static NexusLiveOpsApi get()` | any | the instance, or `IllegalStateException` with the reason |
 | `boolean addProgress(UUID player, long amount, String source)` | any, never blocks | `true` if counted |
 | `Optional<LiveOpsRun> getActiveRun()` | any, never blocks | the active or paused run |
 | `boolean isMilestoneReached(String milestoneId)` | any, never blocks | reached in the active run |
+| `Optional<LiveOpsScheduledRun> getNextScheduledRun()` (since 2) | any, never blocks | the next start from `schedules.yml` |
 | `CompletableFuture<Optional<LiveOpsRun>> getRun(UUID runId)` | any, returns at once | completes on the database thread |
 | `CompletableFuture<List<LiveOpsRun>> findRuns(String campaignId)` | any, returns at once | completes on the database thread |
 
@@ -163,6 +163,11 @@ ended), `reachedMilestones()` (ids in the order they were reached) and `contribu
 only to a snapshot of the active or paused run; for an ended run, and for runs read from the database, it is empty.
 `endsAt()` of a paused campaign with a `duration` includes the pause so far. Compare snapshots by `runId()`.
 
+### getNextScheduledRun (since API version 2)
+
+`scheduleId()`, `campaignId()` and `startsAt()` of the next planned event, or empty without an enabled schedule. Slots an
+admin skipped are left out. `startsAt()` is in the past while the start waits, for example for a running event to end.
+
 ### getRun and findRuns
 
 `getRun` returns any run by its id, ended ones too. `findRuns` returns the runs of one campaign, newest first, at
@@ -177,9 +182,11 @@ and contributions). An invalid campaign id (`[a-z0-9_-]{1,48}`, not starting wit
 |---|---|---|
 | `LiveOpsRunStartEvent` | a run was started (`/liveops start`, admin menu) | `getRun()` |
 | `LiveOpsMilestoneReachEvent` | the active run reached a milestone | `getRun()`, `getMilestoneId()`, `getThreshold()` |
+| `LiveOpsRunPauseEvent` (since 2) | the active run was paused | `getRun()` |
+| `LiveOpsRunResumeEvent` (since 2) | a paused run was resumed | `getRun()` |
 | `LiveOpsRunEndEvent` | a run ended (time, target, `/liveops stop`, `/liveops cancel`) | `getRun()`, `getOutcome()` |
 
-Rules for all three:
+Rules for all of them:
 
 - **Notifications.** The change is already stored when the event is called. The events cannot be cancelled.
 - **Synchronous on the global thread:** the server thread on Paper, the global region thread on Folia. On Folia a
@@ -198,11 +205,13 @@ Rules for all three:
   the next start, so after all plugins are enabled; after a crash only when the server takes the run over, which is
   up to about two minutes after the last heartbeat of the crashed start. Until then `getActiveRun()` shows the run as
   `ACTIVE` with `endsAt()` in the past, and `addProgress` returns `false`.
-- **No pause events** in API version 1.
+- **Pause and resume events** exist since API version 2. On NexusLiveOps 1.0.x the classes are missing, and registering a
+  listener class that uses them fails. Put them into their own listener class and register it only when
+  `NexusLiveOpsApi.apiVersion() >= 2`.
 
 ## Threads
 
-- `addProgress`, `getActiveRun` and `isMilestoneReached` can be called from **any thread**: the server thread, a Folia
+- `addProgress`, `getActiveRun`, `isMilestoneReached` and `getNextScheduledRun` can be called from **any thread**: the server thread, a Folia
   region or entity thread, the global region thread, an asynchronous task or a thread of your own. They read the
   in-memory state of NexusLiveOps and never block.
 - `getRun` and `findRuns` read the database. They return at once; the future completes on the database thread of
@@ -297,7 +306,7 @@ react only once.
 | During the start of NexusLiveOps (before the run is loaded) | like no run |
 | After `onDisable` of NexusLiveOps | `addProgress` `false`, `getActiveRun` empty, the futures fail with `IllegalStateException`; queued events are dropped |
 | The database is down | `addProgress` keeps counting in memory; `getRun`/`findRuns` fail with `IllegalStateException` |
-| Another server owns the run (same database; one database serves one server in 1.0) | `addProgress` `false` |
+| Another server owns the run (same database; one database serves one server) | `addProgress` `false` |
 | The run expired while the server was down after a crash | until the takeover (up to about 2 minutes after the last heartbeat): `getActiveRun` `ACTIVE` with `endsAt()` in the past, `addProgress` `false`; then `LiveOpsRunEndEvent` |
 | A milestone was only stored by the shutdown flush | reached after the restart (`reachedMilestones()`), but no `LiveOpsMilestoneReachEvent` |
 | A listener throws | logged by NexusLiveOps; the other listeners and the next events are called anyway |
@@ -305,8 +314,13 @@ react only once.
 ## Versioning
 
 `NexusLiveOpsApi.apiVersion()` returns the API version of the installed plugin (a method, not a constant, so it shows
-the installed version, not the one you compiled against). The API is only extended, never broken: within API version
-1 nothing is removed or changed. `NexusLiveOpsApi` and `LiveOpsRun` are implemented by NexusLiveOps alone; new methods
+the installed version, not the one you compiled against). The API is only extended, never broken: nothing is
+removed or changed. `NexusLiveOpsApi` and `LiveOpsRun` are implemented by NexusLiveOps alone; new methods
 in later versions are therefore not a breaking change, but do not implement them yourself. A `switch` over `RunState`
-or `RunOutcome` needs a `default` branch, because later versions may add constants. Further parts (for example
-events for pause and resume) come with a higher API version; check `apiVersion()` before using them.
+or `RunOutcome` needs a `default` branch, because later versions may add constants. New parts come with a higher
+API version; check `apiVersion()` before using them.
+
+| API version | NexusLiveOps | New |
+|---|---|---|
+| 1 | 1.0.0 | first version |
+| 2 | 1.1.0 | `getNextScheduledRun()`, `LiveOpsScheduledRun`, `LiveOpsRunPauseEvent`, `LiveOpsRunResumeEvent` |
